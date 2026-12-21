@@ -73,6 +73,18 @@ ANCHOR_KEYSTORE=/path/to/key.p12 ANCHOR_KEYSTORE_PASS='...' python3 scripts/buil
 
 This produces `build/Anchor.apk` (APK Signature Scheme v2). Targets Android 14, runs on Android 8.0 and newer.
 
+## How it grew
+
+Anchor started as a simple calorie budget and grew one piece at a time:
+
+- Budget, eaten and left, with a separate burned estimate
+- Daily habits with a forgiving streak, a month calendar and bare-minimum days
+- Smart reminders, Clock alarms for sleep, and onboarding for new users
+- On-device food photos, barcode scanning and a describe-a-meal parser
+- Walks from Health Connect, a larger food database and 95 exercises
+- Plate measuring from a photo with your hand, and amounts in spoons, katori and cups
+- Everyday dishes built from parts, saved meals and a weekly food report
+
 ## Privacy
 
 All data stays on the phone in WebView storage. Settings → Export backup gives you a text copy (do this now and then, since uninstalling deletes everything). The only network calls are food lookups (USDA, Open Food Facts) and Gemini, which is used only if you add your own key.
