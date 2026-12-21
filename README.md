@@ -39,6 +39,12 @@ It's free, everything runs on the phone, there's no account or server, and it wo
 
 **Insights**: "Fix first" and "Going well" cards from your own logs, plus a weekly food report.
 
+## Screens
+
+| Today | Log a meal | Train | Progress |
+|---|---|---|---|
+| <img src="docs/screenshots/today.png" width="200"> | <img src="docs/screenshots/meal-check.png" width="200"> | <img src="docs/screenshots/train.png" width="200"> | <img src="docs/screenshots/progress.png" width="200"> |
+
 ## How it's built
 
 A small native Android shell (`com.anchor.coach`) hosts a single WebView. The interface and all the logic are plain HTML, CSS and JavaScript, with no framework. The native side handles what a web page can't: notifications, the step counter, Health Connect, Clock alarms, network requests and camera access.
