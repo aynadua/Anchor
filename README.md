@@ -1,0 +1,76 @@
+# Anchor ⚓
+
+One app with one goal: getting you fit. It's built especially for people with **PCOS and insulin resistance**.
+
+**Why I made it:** the good calorie apps are locked behind subscriptions, and no fitness app does everything. You end up with one app for food, one for steps, one for the gym, one for sleep and one for habits, and none of them talk to each other. That gets overwhelming fast.
+
+Anchor puts all of it in one place, and the pieces are connected. A long walk raises today's calorie budget. A walk after a meal lowers that meal's sugar spike. A late dinner shows up as a bigger spike, and short sleep before rough days shows up in your insights. Your weigh-ins recalibrate the whole thing. Every part feeds the same picture of your day.
+
+It's free, everything runs on the phone, there's no account or server, and it works without an AI key. It also understands Pakistani food and hostel/mess meals, which most apps don't.
+
+![Today, meal check, Train and Progress screens](docs/screenshots/overview.png)
+
+> **Not medical advice.** Anchor is a personal project, not a medical device. Its numbers are estimates. If you have PCOS, diabetes or any other condition, talk to your doctor before changing how you eat or exercise.
+
+## Features
+
+**Food logging that understands how people here actually eat**
+- Type a meal the way you'd say it: *"mess biryani with 1 cup raita, c3 chai"*. It understands spoons, cups, katori, grams, half plate, "less oil", "no sugar", "3 more boti".
+- Everyday dishes are made of parts (boti, spoons of rice, aloo, oil, sugar). Tap + or − on any part and calories and macros update together.
+- About 11,900 foods offline, plus barcode lookups (Open Food Facts) and USDA search.
+- On-device food photo recognition (MobileCLIP running in ONNX Runtime Web).
+- Plate measuring: put your hand next to the plate in a photo, and "half plate, mound" becomes grams.
+
+**A budget that reacts to your day**
+- Daily calories from your body, job, step goal and pace, adjusted for extra or missed steps, workouts, the rest of the week and your cycle.
+- Calibrates itself against your weigh-ins over time.
+- A separate "burned" estimate so the deficit is visible.
+- Safety limits: never below 1,200 kcal (women) / 1,500 (men), a smaller deficit with an eating-disorder history, and no deficit while pregnant or breastfeeding.
+
+**Blood sugar habits**
+- A "sugar spike" estimate per meal (glycemic load, lowered by fibre, protein, veg first and a walk soon after), showing which food causes it and what would help.
+- Post-meal walks detected automatically from Health Connect step records.
+- A habit checklist that ticks itself, with a forgiving streak and a "bare minimum" mode for rough days.
+
+**Gym, sleep, reminders**
+- 95 exercises, workouts that fit your gym's equipment, and a check for too much or too little training.
+- Fixed wake/bed times, real alarms in the Clock app, and a consistency chart.
+- Reminders that skip what's already done, shift to your real meal times, and stop at bedtime.
+
+**Insights**: "Fix first" and "Going well" cards from your own logs, plus a weekly food report.
+
+## How it's built
+
+A small native Android shell (`com.anchor.coach`) hosts a single WebView. The interface and all the logic are plain HTML, CSS and JavaScript, with no framework. The native side handles what a web page can't: notifications, the step counter, Health Connect, Clock alarms, network requests and camera access.
+
+```
+app/
+  assets/index.html   screens, logic and styles
+  assets/food/db.js   offline food database (~11,900 foods)
+  assets/ai/          on-device image model (ONNX Runtime Web) and barcode reader
+native/smali/         Android shell: WebView bridge, reminders, steps, Health Connect
+scripts/              build and signing
+docs/                 architecture, screenshots, licences
+```
+
+The formulas behind the budget, step calories, sugar spike and walk detection are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Building
+
+Requires Python 3, Java 11+ and your own signing key.
+
+```bash
+pip install -r requirements.txt
+./scripts/get_tools.sh
+ANCHOR_KEYSTORE=/path/to/key.p12 ANCHOR_KEYSTORE_PASS='...' python3 scripts/build.py
+```
+
+This produces `build/Anchor.apk` (APK Signature Scheme v2). Targets Android 14, runs on Android 8.0 and newer.
+
+## Privacy
+
+All data stays on the phone in WebView storage. Settings → Export backup gives you a text copy (do this now and then, since uninstalling deletes everything). The only network calls are food lookups (USDA, Open Food Facts) and Gemini, which is used only if you add your own key.
+
+## Credits
+
+Food data from USDA FNDDS, Indian Food Nutrition 5K and the Katori Indian Food Dataset (CC BY 4.0). Image model: Apple's MobileCLIP-S0. Full list and licences in [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).

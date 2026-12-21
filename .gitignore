@@ -1,0 +1,8 @@
+build/
+tools/*.jar
+*.apk
+*.p12
+*.jks
+*.keystore
+__pycache__/
+.DS_Store

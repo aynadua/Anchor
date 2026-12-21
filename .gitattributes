@@ -1,0 +1,9 @@
+app/assets/ai/*.js linguist-vendored
+app/assets/food/db.js linguist-generated
+native/java/** linguist-generated
+native/smali/** linguist-language=Smali
+*.png binary
+*.woff2 binary
+*.arsc binary
+app/AndroidManifest.xml binary
+app/res/** binary
