@@ -1,4 +1,4 @@
-# Anchor ⚓
+# Anchor
 
 One app with one goal: getting you fit. It's built especially for people with **slow metabolism** due to insulin resistance. It does not just count calories, it actually helps you build a lifestyle tailored for your body. 
 
