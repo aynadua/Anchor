@@ -1,6 +1,6 @@
 # Anchor ⚓
 
-One app with one goal: getting you fit. It's built especially for people with **PCOS and insulin resistance**.
+One app with one goal: getting you fit. It's built especially for people with **slow metabolism** due to insulin resistance. It does not just count calories, it actually helps you build a lifestyle tailored for your body. 
 
 **Why I made it:** the good calorie apps are locked behind subscriptions, and no fitness app does everything. You end up with one app for food, one for steps, one for the gym, one for sleep and one for habits, and none of them talk to each other. That gets overwhelming fast.
 
