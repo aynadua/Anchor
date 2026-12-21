@@ -75,15 +75,30 @@ This produces `build/Anchor.apk` (APK Signature Scheme v2). Targets Android 14, 
 
 ## How it grew
 
-Anchor started as a simple calorie budget and grew one piece at a time:
+Anchor has been through 19 versions. Each one installs over the last and keeps the user's data.
 
-- Budget, eaten and left, with a separate burned estimate
-- Daily habits with a forgiving streak, a month calendar and bare-minimum days
-- Smart reminders, Clock alarms for sleep, and onboarding for new users
-- On-device food photos, barcode scanning and a describe-a-meal parser
-- Walks from Health Connect, a larger food database and 95 exercises
-- Plate measuring from a photo with your hand, and amounts in spoons, katori and cups
-- Everyday dishes built from parts, saved meals and a weekly food report
+| Version | What changed |
+|---|---|
+| v1 | Calorie budget, food log, steps, workouts, check-ins and a Gemini coach |
+| v2 | Today card rewritten as Budget − Eaten = Left, with a separate burned estimate and an explainer |
+| v3 | Self-ticking daily habits, a forgiving streak and a goal card with an estimated date |
+| v4 | Month calendar, and step calories from height and weight (ACSM walking cost) |
+| v5 | Reminders that skip finished habits, bare-minimum days with reasons, treadmill logging |
+| v6 | Cardio habit, fixed sleep schedule and real alarms in the Clock app |
+| v7 | New theme: burgundy, navy and sage, with a Fraunces serif |
+| v8 | Wake-up walk and three meal walks detected from steps; one-question check-ins |
+| v9 | Onboarding for new users, and notifications capped per day and ranked by importance |
+| v10 | Design pass: simpler ring, clearer wording, about 150 sentences rewritten |
+| v11 | Skip, swap or add exercises, with progress tracking |
+| v12 | On-device food photo model (MobileCLIP), barcode scanning and an offline coach |
+| v13 | Describe-a-meal parser, sugar spike estimate, and "Fix first" / "Going well" patterns |
+| v14 | Online food search, hand measuring, meal times and walk timing after meals |
+| v15 | Food database grown from about 300 to 11,900 foods; walks from Health Connect; 95 exercises |
+| v16 | Plate size from a photo with a hand; portions in spoons, ladles, katori and cups |
+| v17 | Everyday Pakistani and hostel foods, fruit portions, and recalculated mess dishes |
+| v18 | Dishes made of parts with + and −, and one-tap suggestions for the day's targets |
+| v19 | Saved meals, supplement reminders, an evening protein check and a weekly food report |
+| v19.1 | Low-step days lower the burn estimate and trim that day's budget |
 
 ## Privacy
 
