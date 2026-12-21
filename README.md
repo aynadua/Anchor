@@ -45,10 +45,6 @@ It's free, everything runs on the phone, there's no account or server, and it wo
 |---|---|---|---|
 | <img src="docs/screenshots/today.png" width="200"> | <img src="docs/screenshots/meal-check.png" width="200"> | <img src="docs/screenshots/train.png" width="200"> | <img src="docs/screenshots/progress.png" width="200"> |
 
-### On a real phone
-
-Taken from daily use on an Android phone.
-
 | What it has learned | Asking the coach | Photo or barcode | Checking a drink |
 |---|---|---|---|
 | <img src="docs/screenshots/coach-insights.jpg" width="200"> | <img src="docs/screenshots/ask-coach.jpg" width="200"> | <img src="docs/screenshots/photo-scan.jpg" width="200"> | <img src="docs/screenshots/drink-check.jpg" width="200"> |
